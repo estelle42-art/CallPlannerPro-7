@@ -1,0 +1,14 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Calendrier</title><link rel="stylesheet" href="/style.css"/></head>
+<body><header><div class="brand">Calendrier par unité</div><nav>
+<button class="btn" onclick="location.href='/'">Accueil</button><button class="btn2" onclick="location.href='/manager.html'">Manager</button><button class="btn3" onclick="location.href='/stats.html'">Statistiques</button>
+</nav></header><div class="container">
+<div class="card"><label>Mois : <input id="mois" type="month"/></label> <label>Unité : <select id="u"></select></label> <button class="btn" onclick="charger()">Charger</button></div>
+<div id="wrap" class="card"></div>
+</div>
+<script>
+async function fillUnits(selId){const r=await fetch('/api/units');const {units}=await r.json();const s=document.getElementById(selId);s.innerHTML='';units.forEach(u=>{const o=document.createElement('option');o.value=u.id;o.text=u.name;s.appendChild(o);});}
+function moisCourant(){const d=new Date();return d.toISOString().slice(0,7);}document.getElementById('mois').value=moisCourant();fillUnits('u');
+async function charger(){const m=document.getElementById('mois').value;const u=parseInt(document.getElementById('u').value);const r=await fetch('/api/calendar?mois='+m+'&unite='+u);const {days}=await r.json();const [Y,M]=m.split('-').map(Number);const grid=document.createElement('div');grid.className='calendar';const start=new Date(Y,M-1,1).getDay();for(let i=0;i<start;i++){const d=document.createElement('div');d.className='day muted';d.innerHTML='';grid.appendChild(d);}days.forEach(day=>{const d=document.createElement('div');d.className='day';const num=parseInt(day.date.split('-')[2]);let html='<div><b>'+num+'</b></div>';html+='<div class="muted">';['T1','T2','T3','T4','T5'].forEach(t=>{const s=day.slots[t];const pcTel=Math.min(100,Math.round(100*s.has_tel/Math.max(1,s.need_tel)));const pcChat=Math.min(100,Math.round(100*s.has_chat/Math.max(1,s.need_chat)));html+=`<div>${t} TEL ${s.has_tel}/${s.need_tel}<div class="bar" style="width:${pcTel}%"></div></div>`;html+=`<div>${t} CHAT ${s.has_chat}/${s.need_chat}<div class="bar" style="width:${pcChat}%"></div></div>`;});html+='</div>';d.innerHTML=html;grid.appendChild(d);});const w=document.getElementById('wrap');w.innerHTML='';w.appendChild(grid);}
+charger();
+</script></body></html>

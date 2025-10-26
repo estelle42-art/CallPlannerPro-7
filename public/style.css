@@ -1,0 +1,13 @@
+:root{--bg:#f5f7fb;--card:#ffffff;--text:#0f172a;--muted:#64748b;--p1:#6366f1;--p2:#22c55e;--p3:#f97316;--p4:#06b6d4;--p5:#ef4444}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at -10% -10%,#e0f2fe,transparent),radial-gradient(1000px 600px at 110% -10%,#fae8ff,transparent),var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Ubuntu,'Open Sans',sans-serif}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(6px);display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #e2e8f0}
+.brand{font-weight:900;letter-spacing:.3px}
+button,nav button{border:0;color:white;padding:10px 14px;border-radius:12px;cursor:pointer}.btn{background:linear-gradient(135deg,var(--p1),#7c3aed)}.btn2{background:linear-gradient(135deg,var(--p2),#10b981)}.btn3{background:linear-gradient(135deg,var(--p3),#fb7185)}
+.container{max-width:1180px;margin:24px auto;padding:0 16px}.card{background:linear-gradient(180deg,#ffffff,#fafafa);border:1px solid #e2e8f0;border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 10px 30px rgba(2,6,23,.06)}
+h1,h2,h3{margin:.3rem 0 1rem}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid #e2e8f0;text-align:left;font-size:14px}
+input,select{background:#fff;border:1px solid #e2e8f0;border-radius:10px;color:var(--text);padding:8px 10px}
+.pill{display:inline-block;padding:6px 10px;border-radius:999px;font-weight:600;font-size:12px}.pill.tel{background:#eef2ff;color:#312e81;border:1px solid #c7d2fe}.pill.chat{background:#ecfeff;color:#164e63;border:1px solid #a5f3fc}
+.alert{padding:10px;border-radius:12px;margin:6px 0;border:1px solid #fee2e2;background:#fff1f2;color:#7f1d1d}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.day{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:8px;min-height:100px}
+.bar{height:6px;border-radius:999px;background:linear-gradient(90deg,var(--p2),#a3e635)}.muted{color:var(--muted);font-size:12px}

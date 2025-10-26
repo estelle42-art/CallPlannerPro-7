@@ -1,0 +1,11 @@
+{
+  "name": "callplanner-pro-fr-calendar-dynunits",
+  "version": "5.1.0",
+  "main": "serveur.js",
+  "scripts": {
+    "start": "node serveur.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
